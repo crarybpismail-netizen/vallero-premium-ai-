@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vallero Premium AI</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--line:#292929;--gold:#c7a56a;--muted:#999;--white:#f4f1eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,Arial,sans-serif}
+.shell{display:flex;min-height:100vh}.side{width:245px;background:#0e0e0e;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}
+.logo{font-size:19px;letter-spacing:2px;font-weight:800}.logo span{display:block;color:var(--gold);font-size:10px;letter-spacing:4px;margin-top:6px}
+nav{display:grid;gap:7px}nav button,.top button,.action{border:1px solid transparent;background:transparent;color:#bbb;padding:12px;border-radius:10px;text-align:left;cursor:pointer;font:inherit}
+nav button.active,nav button:hover{background:#201c15;color:var(--gold);border-color:#3a3020}
+.side-note{margin-top:auto;color:#777;font-size:12px;line-height:1.6}
+main{flex:1;padding:28px;max-width:1450px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px}.top h1{font-size:25px;margin:5px 0}.status{border:1px solid #3a3020;background:#201c15;color:var(--gold);padding:8px 12px;border-radius:30px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.metric{font-size:25px;font-weight:750;margin:10px 0 3px}.muted{color:var(--muted);font-size:13px}.section{margin-top:22px}.section h2{font-size:16px;margin:0 0 13px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.platform{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.platform:last-child{border:0}.pill{font-size:11px;border:1px solid #414141;border-radius:30px;padding:5px 9px;color:#aaa}.pill.gold{border-color:#5a4728;color:var(--gold)}
+.action{background:var(--gold);color:#17130d;font-weight:700;padding:10px 14px;text-align:center}.action.secondary{background:#242424;color:#eee;border-color:#393939}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.notice{padding:13px;border-radius:11px;background:#211d16;border:1px solid #403522;color:#d8c39d;font-size:13px;line-height:1.5}
+input,textarea,select{width:100%;background:#0e0e0e;color:white;border:1px solid #383838;border-radius:9px;padding:11px;font:inherit;margin:6px 0 12px}
+label{font-size:12px;color:#aaa}.hidden{display:none}.chat{background:#0e0e0e;border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}.bubble{background:#242424;padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;line-height:1.45}.bubble.ai{margin-left:auto;background:#302719;color:#f0dfbf}.small{font-size:11px;color:#888}
+@media(max-width:800px){.shell{display:block}.side{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}.side-note{display:none}nav{grid-template-columns:repeat(3,1fr)}nav button{font-size:12px;padding:9px;text-align:center}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}main{padding:18px}.top h1{font-size:21px}}
+</style></head>
+<body><div class="shell">
+<aside class="side"><div class="logo">VALLERO PREMIUM<span>AI CONTROL CENTER</span></div>
+<nav>
+<button class="active" data-page="overview">◈ Genel Bakış</button>
+<button data-page="messages">✉ Mesaj Asistanı</button>
+<button data-page="products">▣ Ürün Kataloğu</button>
+<button data-page="ads">↗ Reklam Merkezi</button>
+<button data-page="settings">⚙ Ayarlar</button>
+</nav><div class="side-note">Sürüm 0.1 · Ön izleme paneli<br>Gerçek hesap bağlantıları henüz kurulmadı.</div></aside>
+<main><div class="top"><div><div class="eyebrow">VALLERO PREMIUM / YÖNETİM</div><h1 id="pageTitle">Genel Bakış</h1></div><div class="status">● Demo modu</div></div>
+<section id="overview" class="page">
+<div class="grid">
+<div class="card"><div class="muted">Bağlı kanallar</div><div class="metric">0 / 2</div><div class="muted">Instagram · TikTok</div></div>
+<div class="card"><div class="muted">Yanıtlanan mesaj</div><div class="metric">0</div><div class="muted">Demo verisi</div></div>
+<div class="card"><div class="muted">Ürün kataloğu</div><div class="metric" id="productCount">0</div><div class="muted">Eklenen ürünler</div></div>
+<div class="card"><div class="muted">Reklam onayı</div><div class="metric">Gerekli</div><div class="muted">Yayın öncesi senin onayın</div></div></div>
+<div class="section two"><div class="card"><div class="panel-title"><h2>Kanal bağlantıları</h2><span class="pill">Henüz bağlı değil</span></div>
+<div class="platform"><div><b>Instagram</b><div class="muted">Profesyonel hesap</div></div><span class="pill gold">Kurulum bekliyor</span></div>
+<div class="platform"><div><b>TikTok</b><div class="muted">Bireysel hesap</div></div><span class="pill">Uygunluk kontrolü</span></div>
+<div class="notice" style="margin-top:13px">Bu panel şu anda tasarım/prototip aşamasındadır. Sosyal medya mesajları henüz bu ekrana gelmez.</div></div>
+<div class="card"><h2>Başlangıç adımları</h2><p class="muted">1. Ürün kataloğunu ekle.<br>2. AI yanıt kurallarını belirle.<br>3. Resmî platform erişimleri uygun hesap sahibi tarafından yetkilendirilsin.<br>4. Testlerden sonra otomatik yanıtı aç.</p><button class="action" onclick="show('products')">Ürün eklemeye başla</button></div></div></section>
+<section id="messages" class="page hidden"><div class="two"><div class="card"><h2>AI mesaj asistanı – deneme</h2><p class="muted">Burada yanıt akışını örnek olarak test edebilirsin. Bu sohbet Instagram veya TikTok'a gönderilmez.</p><div class="chat" id="chat"><div class="small">Örnek müşteri konuşması</div><div class="bubble">Merhaba, bu ürün kaç TL?</div><div class="bubble ai">Merhaba! Ürün fiyatını doğru paylaşabilmem için lütfen ürün adını belirtir misiniz?</div></div><label>Müşteri mesajı</label><input id="customerMsg" placeholder="Örn. Kargo ücretsiz mi?"><button class="action" onclick="reply()">Deneme yanıtı oluştur</button></div><div class="card"><h2>Yanıt kuralları</h2><div class="notice">AI yalnızca kataloğa girilmiş fiyat ve stok bilgisini kullanmalı. Bilgi yoksa müşteriye kesin bilgi vermek yerine sana yönlendirmeli.</div><p class="muted">Otomatik yanıt özelliği, resmî API bağlantısı ve güvenli testler tamamlandıktan sonra etkinleştirilebilir.</p></div></div></section>
+<section id="products" class="page hidden"><div class="two"><div class="card"><h2>Ürün kataloğu</h2><label>Ürün adı</label><input id="pname" placeholder="Örn. 3 İplik Sweatshirt"><label>Fiyat (TL)</label><input id="pprice" type="number" placeholder="799"><label>Stok / beden bilgisi</label><input id="pstock" placeholder="M: 2, L: 3, XL: 1"><button class="action" onclick="addProduct()">Ürünü kaydet</button></div><div class="card"><h2>Kayıtlı ürünler</h2><div id="productsList" class="muted">Henüz ürün eklenmedi.</div></div></div></section>
+<section id="ads" class="page hidden"><div class="card"><h2>Reklam hazırlama</h2><div class="notice">Reklamlar sen onaylamadan yayınlanmayacak. Bu prototip reklam hesabına bağlı değildir ve bütçe harcamaz.</div><label>Tanıtılacak ürün</label><input id="adProduct" placeholder="Ürün adı"><label>Günlük bütçe (TL)</label><input id="adBudget" type="number" placeholder="Örn. 150"><label>Reklam notu</label><textarea id="adNote" rows="3" placeholder="Kampanya veya hedef kitle notu"></textarea><button class="action" onclick="makeAd()">Reklam taslağı oluştur</button><div id="adDraft" class="chat hidden"></div></div></section>
+<section id="settings" class="page hidden"><div class="card"><h2>Genel ayarlar</h2><label>Mağaza adı</label><input value="Vallero Premium"><label>Shopier mağaza adresi</label><input value="https://www.shopier.com/Valleropremium"><label>AI davranışı</label><select><option>Otomatik yanıt – yalnızca bağlantı ve onay tamamlanınca</option><option>Yanıt taslağı – yönetici onayıyla</option></select><div class="notice">API anahtarlarını, Instagram şifreni veya doğrulama kodlarını bu prototipe yazma. Gerçek bağlantılar güvenli sunucu tarafında kurulmalıdır.</div></div></section>
+</main></div>
+<script>
+function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent={overview:'Genel Bakış',messages:'Mesaj Asistanı',products:'Ürün Kataloğu',ads:'Reklam Merkezi',settings:'Ayarlar'}[id]}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+let products=[];
+function addProduct(){let n=document.getElementById('pname').value.trim(),p=document.getElementById('pprice').value,s=document.getElementById('pstock').value.trim();if(!n||!p){alert('Ürün adı ve fiyat gerekli.');return}products.push({n,p,s});document.getElementById('productsList').innerHTML=products.map(x=>`<div class="platform"><div><b>${esc(x.n)}</b><div class="muted">${esc(x.s||'Stok bilgisi girilmedi')}</div></div><span class="pill gold">${esc(x.p)} TL</span></div>`).join('');document.getElementById('productCount').textContent=products.length;document.getElementById('pname').value='';document.getElementById('pprice').value='';document.getElementById('pstock').value=''}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function reply(){let m=document.getElementById('customerMsg').value.trim();if(!m)return;let answer='Bu konuda şu an doğrulanmış ürün bilgisi bulunmuyor. Size doğru bilgi verebilmemiz için ekibimize danışmamız gerekiyor.';if(/kargo|teslimat/i.test(m))answer='Kargo ve teslimat bilgisi sipariş ve ürün koşullarına göre değişebilir. Güncel bilgiyi sipariş öncesinde mağazamızdan kontrol edebilirsiniz.';let d=document.createElement('div');d.className='bubble';d.textContent=m;let a=document.createElement('div');a.className='bubble ai';a.textContent=answer;document.getElementById('chat').append(d,a);document.getElementById('customerMsg').value=''}
+function makeAd(){let p=document.getElementById('adProduct').value||'Vallero Premium seçkisi',b=document.getElementById('adBudget').value||'Belirlenecek',n=document.getElementById('adNote').value;let d=document.getElementById('adDraft');d.classList.remove('hidden');d.textContent=p+' için reklam taslağı: “Tarzını Vallero Premium ile tamamla. Seçili ürünleri keşfet, mağazamızı ziyaret et.” Günlük bütçe: '+b+' TL. Not: '+(n||'Yok')+'. Bu yalnızca taslaktır; yayınlanmadı.'}
+</script></body></html>
